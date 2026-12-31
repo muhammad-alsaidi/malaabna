@@ -16,8 +16,11 @@ jobs:
       - name: Install Bubblewrap
         run: npm install -g @bubblewrap/cli
       - name: Init TWA
+        env:
+          JAVA_HOME: ${{ env.JAVA_HOME }}
+          ANDROID_HOME: /usr/local/lib/android/sdk
         run: |
-          bubblewrap init --manifest=https://muhammad-alsaidi.github.io/malaabna/manifest.webmanifest --packageId=com.malaabna.app --name="ملعبنا" --display=standalone --themeColor=#0f172a --backgroundColor=#0f172a --directory=./twa --skipPwaValidation
+          echo "n" | bubblewrap init --manifest=https://muhammad-alsaidi.github.io/malaabna/manifest.webmanifest --packageId=com.malaabna.app --name="ملعبنا" --display=standalone --themeColor=#0f172a --backgroundColor=#0f172a --directory=./twa --skipPwaValidation --jdkPath=$JAVA_HOME --androidSdkPath=$ANDROID_HOME
       - name: Build APK
         run: |
           cd twa
